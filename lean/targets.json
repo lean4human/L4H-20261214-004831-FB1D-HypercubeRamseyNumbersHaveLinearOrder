@@ -15,15 +15,15 @@
       "state": "preparing",
       "target_digest": "10b3ae31d8583501c0e80facceeeeca9f68cb84652b2483b50b632ed2f1b4f99",
       "source": {
-        "revision": "22fb0c6cb7fd189aebaf2c51497e809ef9a7ba52",
+        "revision": "c3bbff81fb75bd2e884328e5da6ab5e5ad13b12d",
         "path": "README.md",
-        "sha256": "7596b5f59b12c4e76c22992fe12027e04753c7bb7861cec7ff3a378b20457565",
+        "sha256": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1",
         "authors": [
           "Stefan A. Burr",
           "Paul Erdős"
         ],
         "locator": "Section 7, printed page 239, opening paragraph on the hypercube test case. Section 1, printed pages 215–216, defines diagonal Ramsey numbers and L-sets.",
-        "prior_credit": "Stefan A. Burr and Paul Erdős posed the hypercube L-set question in the cited 1975 proceedings."
+        "prior_credit": "Stefan A. Burr and Paul Erdős posed the question in the cited 1975 proceedings. OpenAI gave the full positive answer in The hypercube Ramsey number has linear order, Theorem 1.1 (2026). Yao Xu led the external Lean formalization of the positive answer."
       },
       "reading": {
         "en": {
