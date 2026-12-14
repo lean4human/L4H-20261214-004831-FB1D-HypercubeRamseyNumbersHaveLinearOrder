@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零维超立方体有唯一顶点，其两色拉姆齐数为一。因此全称结论在零维要求 C 至少为一。只采用正维惯例时可增大统一常数至至少一来纳入零维。",
+      "clause": "en-uniform-linear-bound",
+      "conclusion": "闭合命题要求同一个正常数给出全部维数的线性上界。其否定等价于每给一个正实数 C，都能找到某个自然数 n 使 R(Q_n) 严格大于 C 乘二的 n 次幂。",
+      "definitions": "左侧是该维超立方体两色对角拉姆齐数的自然数值转换为实数。右侧是正实常数乘二的自然数次幂，二的 n 次幂等于图的顶点数。",
+      "dependencies": "冻结命题的上界依赖同一文件中 ramsey 与 isCubeEdge 的含义。实数序、自然数幂及自然数到实数的强制转换来自 Mathlib。",
+      "hypotheses": "维数的允许范围为所有非负整数。C 的正性是全局存在量词所求见证的一部分。命题对宿主的边密度、图的退化度及维数大小均无附加条件。",
+      "nonvacuity": "每个维数的拉姆齐数有限，且顶点单射迫使其至少为二的 n 次幂。逐个维数都有上界仍需另证所有比例共享一个上界。",
+      "quantifiers": "英文的 one real constant 与 independent of 指定同一个 C。Lean 先存在量化正实数 C，再全称量化自然数 n。染色和副本的选择在 ramsey 内部。",
+      "scope_and_credit": "Burr 和 Erdős 的 1975 年原问是这个 L-集判定。OpenAI 定理 1.1 给出正面答案，Yao Xu 主持的固定外部 Lean 项目覆盖同一全称范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零维超立方体有唯一顶点，其两色拉姆齐数为一。因此全称结论在零维要求 C 至少为一。只采用正维惯例时可增大统一常数至至少一来纳入零维。",
+      "clause": "zh-uniform-linear-bound",
+      "conclusion": "闭合命题要求同一个正常数给出全部维数的线性上界。其否定等价于每给一个正实数 C，都能找到某个自然数 n 使 R(Q_n) 严格大于 C 乘二的 n 次幂。",
+      "definitions": "左侧是该维超立方体两色对角拉姆齐数的自然数值转换为实数。右侧是正实常数乘二的自然数次幂，二的 n 次幂等于图的顶点数。",
+      "dependencies": "冻结命题的上界依赖同一文件中 ramsey 与 isCubeEdge 的含义。实数序、自然数幂及自然数到实数的强制转换来自 Mathlib。",
+      "hypotheses": "维数的允许范围为所有非负整数。C 的正性是全局存在量词所求见证的一部分。命题对宿主的边密度、图的退化度及维数大小均无附加条件。",
+      "nonvacuity": "每个维数的拉姆齐数有限，且顶点单射迫使其至少为二的 n 次幂。逐个维数都有上界仍需另证所有比例共享一个上界。",
+      "quantifiers": "中文的与维数无关及对每个明确量词顺序。先取同一个正实数 C，再对任何 n 检验上界，不能按维数另选常数。",
+      "scope_and_credit": "Burr 和 Erdős 的 1975 年原问是这个 L-集判定。OpenAI 定理 1.1 给出正面答案，Yao Xu 主持的固定外部 Lean 项目覆盖同一全称范围。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 无元素，恰有一个空函数，筛选计数为零，故零维图无边。维数为一时两个不同布尔函数相距一，构成唯一一条边。",
+      "clause": "en-cube-vertices-and-edges",
+      "conclusion": "布尔函数集有二的 n 次幂个元素。仅距离为一的顶点对构成立方体边，谓词在两顶点互换时保持且没有自环。",
+      "definitions": "英文的 binary strings of length 对应 Fin n → Bool。differ in one coordinate 对应遍历所有坐标、筛选出取值不同的坐标，并要求筛选结果恰有一个。",
+      "dependencies": "Fin、Bool 和 Finset.univ 的有限枚举来自 Mathlib。由有限集合基数和函数类型的乘法计数得到图的阶数。",
+      "hypotheses": "顶点的坐标数必须相同，且每个坐标为布尔值。筛选基于坐标值不等。这个定义允许任意维数，无须固定顶点、方向或奇偶性。",
+      "nonvacuity": "每个维数都有全 false 顶点。正维时翻转任一坐标即可构造边，且两个不同坐标同时翻转时该顶点对不相邻。",
+      "quantifiers": "对任一自然数维数 n，顶点遍历 Fin n 到 Bool 的全部函数。邻接比较任意两个这样的函数，计数遍历全部 n 个坐标。",
+      "scope_and_credit": "第 7 节取全体超立方体作测试图族，2026 年预印本定理前给出相同的二元顶点及一坐标邻接定义。外部 Lean 固定声明采用同一个图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 无元素，恰有一个空函数，筛选计数为零，故零维图无边。维数为一时两个不同布尔函数相距一，构成唯一一条边。",
+      "clause": "zh-cube-vertices-and-edges",
+      "conclusion": "布尔函数集有二的 n 次幂个元素。仅距离为一的顶点对构成立方体边，谓词在两顶点互换时保持且没有自环。",
+      "definitions": "中文的全部二进制串对应无额外限制的 Fin n → Bool。恰在一个坐标不同当且仅当相邻，正是 Lean 中相异坐标集合的基数等于一。",
+      "dependencies": "Fin、Bool 和 Finset.univ 的有限枚举来自 Mathlib。由有限集合基数和函数类型的乘法计数得到图的阶数。",
+      "hypotheses": "顶点的坐标数必须相同，且每个坐标为布尔值。筛选基于坐标值不等。这个定义允许任意维数，无须固定顶点、方向或奇偶性。",
+      "nonvacuity": "每个维数都有全 false 顶点。正维时翻转任一坐标即可构造边，且两个不同坐标同时翻转时该顶点对不相邻。",
+      "quantifiers": "对任一自然数维数 n，顶点遍历 Fin n 到 Bool 的全部函数。邻接比较任意两个这样的函数，计数遍历全部 n 个坐标。",
+      "scope_and_credit": "第 7 节取全体超立方体作测试图族，2026 年预印本定理前给出相同的二元顶点及一坐标邻接定义。外部 Lean 固定声明采用同一个图。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为零时无法把总有顶点的立方体单射到空宿主。n 为零时边条件自动成立，仍须一个宿主顶点来容纳唯一的空串，所以临界值恰为一。",
+      "clause": "en-diagonal-ramsey-and-copy",
+      "conclusion": "英文的 every coloring 指宿主 Fin N 上任取红边图。copy as a subgraph 对应单射在每条立方体边上保持一个所选颜色，sInf 得到使此条件成立的最小宿主阶数。",
+      "definitions": "红边图是 Fin N 上的简单图。对不同的宿主顶点，红邻接为真代表红边，其补为蓝边。Nat 上的 sInf 取具有普遍染色性质的最小阶数，两个颜色的目标都是同一立方体。",
+      "dependencies": "使用有限简单图、自然数下确界和顶点单射，并用有限两色拉姆齐定理说明下确界是最小合格阶数。固定外部项目用红图与补图中的注入保边副本表达同一逐染色性质。",
+      "hypotheses": "对立方体邻接的顶点对，单射保证像端点不同。蕴含式只在立方体边上要求红邻接与所选布尔颜色相符，非边像的宿主颜色可以任意。",
+      "nonvacuity": "任取维数，有限两色拉姆齐定理保证足够大的完全图中出现大小等于立方体阶数的单色团。该团容纳普通立方体子图，故 sInf 的候选集合非空，且任意候选至少有足够多的顶点。",
+      "quantifiers": "固定 n 和候选 N 后全称量化红边图。每种染色各自选择一个顶点单射及一个布尔颜色，然后对全部立方体顶点对检查边条件。颜色与单射可以随染色变化。",
+      "scope_and_credit": "Burr 和 Erdős 第 1 节定义两色对角拉姆齐数。OpenAI 定理前的定义与 Yao Xu 项目中的 Copy 均允许普通子图，因而同一结果覆盖本项所登记的染色与嵌入。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "N 为零时无法把总有顶点的立方体单射到空宿主。n 为零时边条件自动成立，仍须一个宿主顶点来容纳唯一的空串，所以临界值恰为一。",
+      "clause": "zh-diagonal-ramsey-and-copy",
+      "conclusion": "中文的无论怎样染色要求每种红边图都给出单色副本。给定染色后，选择单射和一个颜色仅检查副本的边。候选集合中的最小阶数给出中文定义的 R(Q_n)。",
+      "definitions": "红边图是 Fin N 上的简单图。对不同的宿主顶点，红邻接为真代表红边，其补为蓝边。Nat 上的 sInf 取具有普遍染色性质的最小阶数，两个颜色的目标都是同一立方体。",
+      "dependencies": "使用有限简单图、自然数下确界和顶点单射，并用有限两色拉姆齐定理说明下确界是最小合格阶数。固定外部项目用红图与补图中的注入保边副本表达同一逐染色性质。",
+      "hypotheses": "对立方体邻接的顶点对，单射保证像端点不同。蕴含式只在立方体边上要求红邻接与所选布尔颜色相符，非边像的宿主颜色可以任意。",
+      "nonvacuity": "任取维数，有限两色拉姆齐定理保证足够大的完全图中出现大小等于立方体阶数的单色团。该团容纳普通立方体子图，故 sInf 的候选集合非空，且任意候选至少有足够多的顶点。",
+      "quantifiers": "固定 n 和候选 N 后全称量化红边图。每种染色各自选择一个顶点单射及一个布尔颜色，然后对全部立方体顶点对检查边条件。颜色与单射可以随染色变化。",
+      "scope_and_credit": "Burr 和 Erdős 第 1 节定义两色对角拉姆齐数。OpenAI 定理前的定义与 Yao Xu 项目中的 Copy 均允许普通子图，因而同一结果覆盖本项所登记的染色与嵌入。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1d79a40dc7ebcbcacd276a1274160fb84f0574b82d5bebe0ed9afc1de7888642",
+  "repository": "lean4human/L4H-20261214-004831-FB1D-HypercubeRamseyNumbersHaveLinearOrder",
+  "reviewer_operation": "site-review-Ux9oyX-l8QcBEw_PdtR8qsb0actNkp_cSYOLIa9AxFs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Burr 和 Erdős 的 1975 年原文在第 7 节询问整个立方体族是否为 L-集，第 1 节把它化为一个常数对整个图族统一控制两色对角拉姆齐数。图的阶数是二的维数次幂，普通子图对应冻结目标中的注入保边条件。零维图的拉姆齐数是一，因此加上零维与只考虑正维的惯例等价。原定义若读成严格上界，增大正常数即可得到等价命题。证明冻结命题给出肯定回答，证明其否定则表明每个候选正实常数都在某个维数失效。第 7 节其余图族的提问和要求精确极值或极限的问题不属于该判定。",
+  "source_digest": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1",
+  "target_id": "proposition"
+}

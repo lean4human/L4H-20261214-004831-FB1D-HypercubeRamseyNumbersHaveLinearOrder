@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do the hypercube graphs form an L-set? Equivalently, does the bound\n$$R(Q_n)\\le C\\,2^n$$\nhold for every integer $n\\ge 0$ with one real constant $C>0$ independent of $n$?",
+      "id": "en-uniform-linear-bound",
+      "lean_fragment": "∃ C > (0 : ℝ), ∀ n : ℕ, (ramsey n : ℝ) ≤ C * 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "超立方体图族是否为 L-集？等价地，是否存在与维数无关的实常数 $C>0$，使得对每个整数 $n\\ge 0$ 都有下列上界？\n$$R(Q_n)\\le C\\,2^n$$",
+      "id": "zh-uniform-linear-bound",
+      "lean_fragment": "∃ C > (0 : ℝ), ∀ n : ℕ, (ramsey n : ℝ) ≤ C * 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer $n\\ge 0$, the vertices of $Q_n$ are the $2^n$ binary strings of length $n$. Two vertices are adjacent exactly when they differ in one coordinate.",
+      "id": "en-cube-vertices-and-edges",
+      "lean_fragment": "let isCubeEdge (n : ℕ) (x y : Fin n → Bool) : Prop :=\n  (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个整数 $n\\ge 0$，超立方体图 $Q_n$ 的顶点是全部 $2^n$ 个长度为 $n$ 的二进制串。两个顶点恰在一个坐标不同当且仅当它们相邻。",
+      "id": "zh-cube-vertices-and-edges",
+      "lean_fragment": "let isCubeEdge (n : ℕ) (x y : Fin n → Bool) : Prop :=\n  (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $R(Q_n)$ for the least nonnegative integer $N$ such that every red-blue coloring of the edges of the complete graph $K_N$ contains a monochromatic copy of $Q_n$ as a subgraph. Only the edges of the copy must have the same color.",
+      "id": "en-diagonal-ramsey-and-copy",
+      "lean_fragment": "let ramsey (n : ℕ) : ℕ :=\n  sInf { N : ℕ | ∀ red : SimpleGraph (Fin N),\n    ∃ (f : (Fin n → Bool) ↪ Fin N) (isRed : Bool),\n      ∀ x y : Fin n → Bool, isCubeEdge n x y →\n        (red.Adj (f x) (f y) ↔ isRed = true) }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $R(Q_n)$ 为满足以下条件的最小非负整数 $N$。无论怎样将完全图 $K_N$ 的边染成红、蓝两色，都有一个与 $Q_n$ 同构的单色子图。只要求副本的边同色。",
+      "id": "zh-diagonal-ramsey-and-copy",
+      "lean_fragment": "let ramsey (n : ℕ) : ℕ :=\n  sInf { N : ℕ | ∀ red : SimpleGraph (Fin N),\n    ∃ (f : (Fin n → Bool) ↪ Fin N) (isRed : Bool),\n      ∀ x y : Fin n → Bool, isCubeEdge n x y →\n        (red.Adj (f x) (f y) ↔ isRed = true) }",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c3bbff81fb75bd2e884328e5da6ab5e5ad13b12d",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the order of the quantifiers and encodes ordinary monochromatic subgraphs by injective vertex maps with one color on all cube edges.",
+      "credit": "Stefan A. Burr and Paul Erdős posed the question in 1975. OpenAI gave the positive answer in its 2026 preprint. Yao Xu led the external Lean formalization.",
+      "motivation": "The degree of a hypercube grows with its dimension. The question asks whether the two-color diagonal Ramsey numbers of the entire family stay within one fixed multiple of their vertex counts.",
+      "statement": "Do the hypercube graphs form an L-set? Equivalently, does the bound\n$$R(Q_n)\\le C\\,2^n$$\nhold for every integer $n\\ge 0$ with one real constant $C>0$ independent of $n$?",
+      "title": "Linear growth of hypercube Ramsey numbers (Erdős Problem 181)"
+    },
+    "zh": {
+      "contribution": "本站目标固定常数和维数的量词顺序，用顶点单射及在全部立方体边上共用的一种颜色刻画普通单色子图。",
+      "credit": "Stefan A. Burr 和 Paul Erdős 于 1975 年提出原问。OpenAI 在 2026 年预印本中给出正面答案，Yao Xu 主持了外部 Lean 形式化。",
+      "motivation": "超立方体的度数随维数增长。原问考察整个图族的两色对角拉姆齐数是否始终至多为顶点数的同一个固定倍数。",
+      "statement": "超立方体图族是否为 L-集？等价地，是否存在与维数无关的实常数 $C>0$，使得对每个整数 $n\\ge 0$ 都有下列上界？\n$$R(Q_n)\\le C\\,2^n$$",
+      "title": "超立方体图拉姆齐数的线性增长（Erdős 第 181 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-004831-FB1D-HypercubeRamseyNumbersHaveLinearOrder",
+  "review_scope": {
+    "boundary_cases": "零维是一点无边图，拉姆齐数恰为一。零阶宿主始终无法接受顶点单射。有限个小维数包括零维都可通过增大统一常数纳入。",
+    "correspondence": {
+      "conclusion": "存在一个正常数，使每个自然数维数的两色对角拉姆齐数至多为该常数乘对应立方体的顶点数。",
+      "correspondence": "逐个 n、N 和红边图可将固定布尔颜色的单射等价改写为红图或补图中的普通副本。候选宿主阶数集合相等，所以取最小值与转换为实数给出相同上界。",
+      "definitions": "超立方体的顶点是长度为 n 的布尔串，边连接恰差一位的串。宿主在 Fin N 上用简单图表示红边，蓝边取不同端点间的余边。普通单色副本是一个保持立方体各边颜色的顶点单射。",
+      "hypotheses": "自然数 n 包括零。候选宿主阶数 N 取自然数。两色边染色任取。正常数取实数，只能选一次。无稀疏性、诱导性或最小维数条件。",
+      "reviewer": "site-review-Ux9oyX-l8QcBEw_PdtR8qsb0actNkp_cSYOLIa9AxFs",
+      "scope": "原问只要求判定整个立方体图族是否具有统一线性上界。精确的逐维数值、最优常数、比值的极限及邻近的图族问题各自超出本项范围。",
+      "source_statement": "1975 年会议论文第 7 节印本第 239 页询问超立方体图族是否为 L-集。第 1 节给出 L-集和两色对角拉姆齐数的定义。"
+    },
+    "dependencies": "冻结表达式使用 Mathlib 的有限函数、有限集合、简单图、自然数下确界和实数运算。有限两色拉姆齐定理保证定义对应最小值。外部正面结果的转换使用普通副本与补图等价。",
+    "domains": "n、N 与 ramsey 的值属于自然数，C 属于实数。立方体顶点取 Fin n → Bool，宿主顶点取 Fin N，选中的颜色取 Bool，红图属于 SimpleGraph (Fin N)。",
+    "nonvacuity": "有限两色拉姆齐定理保证每个 n 的候选 N 集合非空。注入要求每个候选 N 至少等于立方体的顶点数，所以得到真正的最小正阈值，并推出线性量级所需的下界。",
+    "preparer": "site-publication-c3bbff81fb75bd2e884328e5da6ab5e5ad13b12d",
+    "reviewer": "site-review-Ux9oyX-l8QcBEw_PdtR8qsb0actNkp_cSYOLIa9AxFs",
+    "source_sha256": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1",
+    "target_digest": "10b3ae31d8583501c0e80facceeeeca9f68cb84652b2483b50b632ed2f1b4f99"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Stefan A. Burr",
+      "Paul Erdős"
+    ],
+    "locator": "Section 7, printed page 239, opening paragraph on the hypercube test case. Section 1, printed pages 215–216, defines diagonal Ramsey numbers and L-sets.",
+    "path": "README.md",
+    "prior_credit": "Stefan A. Burr and Paul Erdős posed the question in the cited 1975 proceedings. OpenAI gave the full positive answer in The hypercube Ramsey number has linear order, Theorem 1.1 (2026). Yao Xu led the external Lean formalization of the positive answer.",
+    "revision": "c3bbff81fb75bd2e884328e5da6ab5e5ad13b12d",
+    "sha256": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1"
+  },
+  "source_digest": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1",
+  "sources": {
+    "README.md": {
+      "sha256": "3665ac5e42695c613c5cc7033ff2a5181cf8d1530dfb0c0044185512094035b1"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet isCubeEdge (n : ℕ) (x y : Fin n → Bool) : Prop :=\n  (Finset.univ.filter (fun i : Fin n => x i ≠ y i)).card = 1\nlet ramsey (n : ℕ) : ℕ :=\n  sInf { N : ℕ | ∀ red : SimpleGraph (Fin N),\n    ∃ (f : (Fin n → Bool) ↪ Fin N) (isRed : Bool),\n      ∀ x y : Fin n → Bool, isCubeEdge n x y →\n        (red.Adj (f x) (f y) ↔ isRed = true) }\n∃ C > (0 : ℝ), ∀ n : ℕ, (ramsey n : ℝ) ≤ C * 2 ^ n\n)\n",
+    "state": "preparing",
+    "target_digest": "10b3ae31d8583501c0e80facceeeeca9f68cb84652b2483b50b632ed2f1b4f99"
+  },
+  "target_id": "proposition"
+}
