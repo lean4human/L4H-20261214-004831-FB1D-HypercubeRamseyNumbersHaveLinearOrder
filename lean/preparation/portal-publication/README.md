@@ -28,9 +28,9 @@ Authors: Stefan A. Burr, Paul Erdős
 
 Location: Section 7, printed page 239, opening paragraph on the hypercube test case. Section 1, printed pages 215–216, defines diagonal Ramsey numbers and L-sets.
 
-Stefan A. Burr and Paul Erdős posed the hypercube L-set question in the cited 1975 proceedings.
+Stefan A. Burr and Paul Erdős posed the question in the cited 1975 proceedings. OpenAI gave the full positive answer in The hypercube Ramsey number has linear order, Theorem 1.1 (2026). Yao Xu led the external Lean formalization of the positive answer.
 
-Previous manuscript commit: `a7bd58c2f71b3ca5e09f3354090cff6d26f7c4de`
+Previous manuscript commit: `22fb0c6cb7fd189aebaf2c51497e809ef9a7ba52`
 
 ## 中文题名
 
